@@ -46,6 +46,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Every published jar sets `Automatic-Module-Name` to its root package: `io.github.dvchinx.countersign.core`,
   `.springai`, `.autoconfigure`, `.audit.jdbc` and `.test`, so the module names on the module path no longer depend
   on the jar's file name.
+- `DecisionListenerContract` in `countersign-test`: the tests every `DecisionListener` must pass. It checks that a
+  listener handles every kind of event the guard can send, and withheld results, without throwing. Both Micrometer
+  listeners pass it.
 
 - `@ToolPolicy(id = "...")` ([ADR 0019](docs/adr/0019-tool-policy-annotation.md)), documented since 0.1.0 and now
   implemented. On a `@Tool` method, it adds the tool to the targets of the configured policy (or `Policy` bean) with

@@ -69,4 +69,6 @@ someone when `auditFailed` is true.
 - Listeners add work to every tool call before it runs. The provided ones only touch in-memory meters.
 - `DecisionListener` is a new public SPI. It has no contract test in `countersign-test`: it only receives events and
   has no observable behavior to check. The guard's own tests cover what it sends.
+  (Amended 2026-12-30 for issue #41: `DecisionListenerContract` in `countersign-test` now checks that a listener
+  handles every kind of event without throwing.)
 - Adding a tag later is a breaking change for dashboards; the tags above are the contract for `0.1.0`.
